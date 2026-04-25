@@ -1,63 +1,53 @@
-### Register
-![Tampilan Register](hasil/Register.png)
-### Login
-![Tampilan Login](hasil/login.png)
-### About
-![Tampilan Register](hasil/about.png)
-### Database
-![Tampilan Register](hasil/database.png)
-### env
-![Tampilan Register](hasil/env.png)
-### Migrations
-![Tampilan Register](hasil/migrations.png)
-### ERD
-![Tampilan Register](hasil/erd.png)
-### Model
-![Tampilan Register](hasil/model.png)
+## Dashboard
 
-### Login
-![Login](hasil/tugas5/login2.png)
+### Admin
+![Dashboard Admin](hasil/dasboardadmin.png)
 
-### Produk
-![Produk](hasil/tugas5/produk.png)
-
-### Tambah Produk
-![Tambah](hasil/tugas5/addproduk.png)
-
-### Edit Produk
-![Edit](hasil/tugas5/edit.png)
-
-### Detail Produk
-![Detail](hasil/tugas5/detailproduk.png)
-
-### After Add
-![After Add](hasil/tugas5/afteradd.png)
-
-### After Edit
-![After Edit](hasil/tugas5/afteredit.png)
+### User
+![Dashboard User](hasil/dasboarduser.png)
 
 ---
 
-### Validation Add 1
-![Validation](hasil/tugas6/validitiadd1.png)
+## Product (Admin)
 
-### Validation Add 2
-![Validation](hasil/tugas6/validitiadd2.png)
+### List Product
+![List Produk](hasil/listprodukadmin.png)
 
-### Validation Add 3
-![Validation](hasil/tugas6/validitiadd3.png)
+### Create Product
+![Create Produk](hasil/createprodukadmin.png)
+
+### Edit Product
+![Edit Produk](hasil/editprodukadmin.png)
+
+### Detail Product
+![Detail Produk](hasil/viewprodukadmin.png)
+
+### Delete Product
+![Delete Produk](hasil/deleteprodukadmin.png)
+
+---
+
+## Product (User)
+
+### View Product
+![View Produk User](hasil/viewprodukuser.png)
+
+### List Product User
+![List Produk User](hasil/liatprodukuser.png)
 
 ---
 
-### Validation Edit 1
-![Validation](hasil/tugas6/validationedit1.png)
+## Category (Admin Only)
 
-### Validation Edit 2
-![Validation](hasil/tugas6/validationedit2.png)
+### List Category
+![List Kategori](hasil/listkategoriadmin.png)
 
-### Validation Edit 3
-![Validation](hasil/tugas6/validationedit3.png)
+### Create Category
+![Create Kategori](hasil/createkategoriadmin.png)
 
----
-### hasil
-![tugas 7](hasil/tugas7/hasil.png)
+### Edit Category
+![Edit Kategori](hasil/editkategoriadmin.png)
+
+### Delete Category
+![Delete Kategori](hasil/deletekategoriadmin.png)
+

@@ -1,103 +1,139 @@
-<x-app-layout>
-    <div class="py-10">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+<x-app-layout> {{-- Layout utama Laravel (navbar, sidebar, dll) --}}
 
-            <div class="bg-white rounded-2xl shadow-xl p-6">
+    <div class="py-10"> {{-- jarak atas bawah --}}
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8"> {{-- container utama responsive --}}
 
-                <!-- HEADER -->
+            {{-- ================= CARD ================= --}}
+            <div class="bg-white text-black rounded-2xl shadow-xl p-6">
+            {{-- bg putih, bayangan, sudut membulat --}}
+
+                {{-- ================= HEADER ================= --}}
                 <div class="flex items-center justify-between mb-6">
+
+                    {{-- JUDUL --}}
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-800">
+                        <h2 class="text-xl font-semibold">
                             Product List
                         </h2>
-                        <p class="text-sm text-gray-500">
+
+                        <p class="text-sm text-gray-600">
                             Manage your product inventory
                         </p>
                     </div>
 
-                    @can('manage-product')
-                    <x-add-product :url="route('product.create')" :name="'Product'" />
-                    @endcan
+                    {{-- BUTTON TAMBAH --}}
+                    @if(auth()->user()->role === 'admin')
+                    {{-- hanya admin yang bisa tambah --}}
+                    <a href="{{ route('product.create') }}"
+                       class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow">
+                        + Add Product
+                    </a>
+                    @endif
+
                 </div>
 
-                <!-- TABLE -->
-                <div class="border border-gray-200 rounded-xl overflow-hidden">
-                    <table class="w-full text-sm">
+                {{-- ================= TABLE ================= --}}
+                <div class="overflow-x-auto rounded-xl border border-gray-300">
 
-                        <!-- HEAD -->
-                        <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                    <table class="w-full text-sm text-left">
+
+                        {{-- ================= HEADER TABLE ================= --}}
+                        <thead class="bg-gray-100 border-b border-gray-400">
                             <tr>
-                                <th class="px-6 py-3 text-left">#</th>
-                                <th class="px-6 py-3 text-left">Product</th>
-                                <th class="px-6 py-3 text-left">Stock</th>
-                                <th class="px-6 py-3 text-left">Price</th>
-                                <th class="px-6 py-3 text-left">Owner</th>
-                                <th class="px-6 py-3 text-center">Action</th>
+                                <th class="px-4 py-3 border-r">No</th>
+                                <th class="px-4 py-3 border-r">Product</th>
+                                <th class="px-4 py-3 border-r">Category</th>
+                                <th class="px-4 py-3 border-r">Stock</th>
+                                <th class="px-4 py-3 border-r">Price</th>
+                                <th class="px-4 py-3 border-r">Owner</th>
+                                <th class="px-4 py-3 text-center">Action</th>
                             </tr>
                         </thead>
 
-                        <!-- BODY -->
-                        <tbody class="divide-y">
+                        {{-- ================= BODY ================= --}}
+                        <tbody>
 
+                            {{-- LOOP DATA --}}
                             @forelse($products as $product)
-                            <tr class="hover:bg-gray-50 transition duration-200">
 
-                                <!-- NUMBER -->
-                                <td class="px-6 py-4 text-gray-700">
+                            <tr class="border-b hover:bg-gray-50">
+
+                                {{-- NOMOR --}}
+                                <td class="px-4 py-3 border-r">
                                     {{ $loop->iteration }}
                                 </td>
 
-                                <!-- NAME -->
-                                <td class="px-6 py-4 font-semibold text-gray-800">
+                                {{-- NAMA --}}
+                                <td class="px-4 py-3 font-semibold border-r">
                                     {{ $product->name }}
                                 </td>
 
-                                <!-- STOCK -->
-                                <td class="px-6 py-4">
-                                    <span class="px-3 py-1 text-xs font-semibold rounded-full
-                                        {{ $product->quantity < 10 
-                                            ? 'bg-red-100 text-red-600' 
-                                            : 'bg-green-100 text-green-600' }}">
-                                        {{ $product->quantity }}
+                                {{-- KATEGORI --}}
+                                <td class="px-4 py-3 border-r">
+                                    {{ optional($product->kategori)->name ?? '-' }}
+                                    {{-- optional = biar tidak error kalau null --}}
+                                </td>
+
+                                {{-- STOCK --}}
+                                <td class="px-4 py-3 border-r">
+                                    <span class="px-2 py-1 text-xs rounded-full
+                                        {{ $product->qty < 10 
+                                            ? 'bg-red-500 text-white'
+                                            : 'bg-green-500 text-white'
+                                        }}">
+                                        {{ $product->qty }}
                                     </span>
                                 </td>
 
-                                <!-- PRICE -->
-                                <td class="px-6 py-4 text-gray-700">
+                                {{-- PRICE --}}
+                                <td class="px-4 py-3 border-r">
                                     Rp {{ number_format($product->price, 0, ',', '.') }}
                                 </td>
 
-                                <!-- OWNER -->
-                                <td class="px-6 py-4 text-gray-600">
-                                    {{ $product->user->name ?? '-' }}
+                                {{-- OWNER --}}
+                                <td class="px-4 py-3 border-r">
+                                    {{ optional($product->user)->name ?? '-' }}
                                 </td>
 
-                                <!-- ACTION -->
-                                <td class="px-6 py-4">
-                                    <div class="flex justify-center items-center gap-2">
+                                {{-- ACTION --}}
+                                <td class="px-4 py-3">
+                                    <div class="flex justify-center gap-3">
 
-                                        <!-- VIEW -->
+                                        {{-- VIEW (semua bisa) --}}
                                         <a href="{{ route('product.show', $product->id) }}"
-                                           class="inline-flex items-center px-2 py-1 text-gray-500 hover:text-black transition">
-                                            
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7
-                                                    -1.274 4.057-5.065 7-9.542 7
-                                                    -4.477 0-8.268-2.943-9.542-7z" />
-                                            </svg>
+                                           class="text-gray-700 hover:text-black">
+                                            👁️
                                         </a>
 
-                                        <!-- EDIT -->
+                                        {{-- EDIT (admin ATAU pemilik) --}}
                                         @can('update', $product)
-                                        <x-edit-button :url="route('product.edit', $product->id)" />
+                                        <a href="{{ route('product.edit', $product->id) }}"
+                                           class="text-blue-600 hover:text-blue-800">
+                                            ✏️
+                                        </a>
                                         @endcan
 
-                                        <!-- DELETE -->
+                                        {{-- DELETE (admin ATAU pemilik) --}}
                                         @can('delete', $product)
-                                        <x-delete-button :url="route('product.destroy', $product->id)" />
+                                        <form action="{{ route('product.destroy', $product->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button 
+                                                type="submit"
+                                                onclick="return confirm('Yakin ingin menghapus produk ini? Data tidak bisa dikembalikan!')"
+                                                class="text-red-600 hover:text-red-800"
+                                            >
+                                                🗑️
+                                            </button>
+
+                                            {{-- 
+                                                Penjelasan:
+                                                confirm() akan munculkan popup
+                                                OK = lanjut hapus
+                                                Cancel = batal
+                                            --}}
+                                        </form>
                                         @endcan
 
                                     </div>
@@ -105,9 +141,10 @@
 
                             </tr>
 
+                            {{-- JIKA KOSONG --}}
                             @empty
                             <tr>
-                                <td colspan="6" class="text-center py-6 text-gray-400">
+                                <td colspan="7" class="text-center py-6 text-gray-500">
                                     No products found.
                                 </td>
                             </tr>
@@ -116,6 +153,7 @@
                         </tbody>
 
                     </table>
+
                 </div>
 
             </div>
